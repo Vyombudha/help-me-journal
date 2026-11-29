@@ -67,7 +67,7 @@ export default function PageTitle({
       onKeyDown={(e) => {
         if (e.key === "Enter") e.preventDefault()
       }}
-      className="w-full bg-transparent text-5xl leading-tight font-bold text-gray-200 outline-none placeholder:text-muted-foreground"
+      className="w-full bg-transparent text-5xl leading-tight font-bold outline-none placeholder:text-muted-foreground"
     />
   )
 }
