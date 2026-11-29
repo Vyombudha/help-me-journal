@@ -187,11 +187,6 @@ body,
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* BlockNote theme: colors + font                                      */
-/* Same high-specificity selector BlockNote uses, so its defaults      */
-/* don't override these.                                               */
-/* ------------------------------------------------------------------ */
 html .bn-container[data-color-scheme],
 html .bn-container.bn-shadcn {
   --bn-colors-editor-background: var(--background);
@@ -210,7 +205,6 @@ html .bn-container.bn-shadcn {
   --bn-colors-shadow: var(--border);
   --bn-colors-side-menu: var(--muted-foreground);
 
-  /* Editor font. Swap for e.g. "Inter Variable", sans-serif */
   --bn-font-family: "JetBrains Mono Variable", monospace;
 }
 
@@ -218,12 +212,10 @@ html .bn-container .bn-editor {
   font-family: var(--bn-font-family);
 }
 
-/* Normal text (paragraphs, list items, checkboxes, etc.) */
 html .bn-container .bn-editor .bn-inline-content {
   line-height: 1.8;
 }
 
-/* Headings (after the rule above so they override it) */
 html .bn-container .bn-editor h1.bn-inline-content {
   font-size: 2rem;
   line-height: 1.3;
@@ -239,7 +231,13 @@ html .bn-container .bn-editor h3.bn-inline-content {
   line-height: 1.4;
 }
 
-/* Checkboxes follow the theme instead of browser-default blue */
 html .bn-container .bn-editor input[type="checkbox"] {
   accent-color: var(--primary);
+}
+html .bn-container[data-color-scheme="dark"] {
+  --bn-colors-editor-text: oklch(0.8 0.01 286);
+}
+
+html .bn-container[data-color-scheme="dark"] {
+  --bn-colors-highlights-gray-text: oklch(0.72 0.01 286);
 }
