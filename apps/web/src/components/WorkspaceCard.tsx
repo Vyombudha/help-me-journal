@@ -29,7 +29,7 @@ function WorkspaceCard({
         className="gap-2 p-2"
         onClick={() => navigate(`/w/${workspace.id}`)}
       >
-        <div className="flex size-6 items-center justify-center rounded-md border">
+        <div className="flex size-6 items-center justify-center rounded-md hover:bg-sidebar-accent">
           <span className="flex shrink-0 items-center [&>svg]:size-3.5 [&>svg]:shrink-0">
             <DynamicIcon name={workspace.logo} />
           </span>

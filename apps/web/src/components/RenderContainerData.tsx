@@ -29,7 +29,7 @@ const RenderContainerData = () => {
   return (
     <div
       key={page.id}
-      className="flex h-full w-full flex-col gap-4 px-4 sm:px-8 [&_.bn-editor]:px-0!"
+      className="mx-auto flex h-full w-full flex-col gap-4 sm:px-12 lg:max-w-7/10 [&_.bn-editor]:px-0!"
     >
       <PageTitle pageId={pageId!} title={page.title} />
       <Suspense
