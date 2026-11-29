@@ -72,9 +72,9 @@ export default function EditWorkspace({
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>Edit Workspace</DialogTitle>
-          <DialogDescription>
-            Put the updated name and description of your new workspace here.
-            Click save when you&apos;re done.
+          <DialogDescription className={"mt-4"}>
+            Put the updated values your workspace here. Click save when
+            you&apos;re done.
           </DialogDescription>
         </DialogHeader>
 

@@ -49,9 +49,9 @@ export default function CreateWorkspace({
       <DialogContent className="sm:max-w-sm">
         <DialogHeader>
           <DialogTitle>New Workspace</DialogTitle>
-          <DialogDescription>
-            Put the name and description of your new workspace here. Click save
-            when you&apos;re done.
+          <DialogDescription className={"mt-4"}>
+            Put the values of your new workspace here. Click save when
+            you&apos;re done.
           </DialogDescription>
         </DialogHeader>
 

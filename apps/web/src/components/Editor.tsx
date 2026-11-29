@@ -9,6 +9,12 @@ import "@blocknote/core/fonts/inter.css"
 import { parseContent } from "@/lib/utils"
 import { useTheme } from "./theme-provider"
 import { toast } from "./ui/toast"
+import {
+  FormattingToolbar,
+  FormattingToolbarController,
+  getFormattingToolbarItems,
+  TextAlignButton,
+} from "@blocknote/react"
 
 export default function Editor({
   pageId,
@@ -44,6 +50,16 @@ export default function Editor({
       onChange={() => {
         debouncedSave(editor.document)
       }}
-    />
+      formattingToolbar={false}
+    >
+      <FormattingToolbarController
+        formattingToolbar={() => (
+          <FormattingToolbar>
+            {getFormattingToolbarItems()}
+            <TextAlignButton textAlignment="justify" key="justifyButton" />
+          </FormattingToolbar>
+        )}
+      />
+    </BlockNoteView>
   )
 }

@@ -1,3 +1,4 @@
+export { cn } from "cn"
 import type { PartialBlock } from "@blocknote/core"
 import { api } from "@/lib/api"
 import { toast } from "@/components/ui/toast"
