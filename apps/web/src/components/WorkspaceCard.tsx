@@ -25,7 +25,6 @@ function WorkspaceCard({
   return (
     <DropdownMenuSub>
       <DropdownMenuSubTrigger
-        openOnHover
         className="gap-2 p-2"
         onClick={() => navigate(`/w/${workspace.id}`)}
       >

@@ -1,4 +1,5 @@
 import { AppSidebar } from "@/components/app-sidebar"
+import { useTheme } from "@/components/theme-provider"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -26,7 +27,7 @@ export default function ProjectPage() {
   const workspaceName = workspaces?.find((ws) => ws.id === workspaceId)?.name
   const { data: pages } = usePages(workspaceId!)
   const pageName = readTitle(pages?.find((pg) => pg.id === pageId)?.title)
-
+  const { resolvedTheme } = useTheme()
   return (
     <SidebarProvider>
       <AppSidebar />
@@ -62,7 +63,7 @@ export default function ProjectPage() {
               className="inline-flex size-9 items-center justify-center rounded-md text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
             >
               <img
-                src="https://cdn.simpleicons.org/github/white"
+                src={`https://cdn.simpleicons.org/github/${resolvedTheme === "dark" ? "white" : "dark"}`}
                 width="24"
                 alt=""
               />

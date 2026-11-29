@@ -69,7 +69,8 @@ export default function EditWorkspace({
   ]
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-sm">
+      <DialogContent className="flex max-h-[85dvh] w-[calc(100vw-2rem)] max-w-sm flex-col overflow-hidden">
+        {" "}
         <DialogHeader>
           <DialogTitle>Edit Workspace</DialogTitle>
           <DialogDescription className={"mt-4"}>
@@ -77,8 +78,11 @@ export default function EditWorkspace({
             you&apos;re done.
           </DialogDescription>
         </DialogHeader>
-
-        <form id="new-project-form" onSubmit={handleSubmission}>
+        <form
+          id="new-project-form"
+          onSubmit={handleSubmission}
+          className="min-h-0 flex-1 overflow-y-auto"
+        >
           <FieldGroup>
             <Field>
               <Label htmlFor="name-1">Name</Label>
@@ -124,8 +128,7 @@ export default function EditWorkspace({
             </Field>
           </FieldGroup>
         </form>
-
-        <DialogFooter>
+        <DialogFooter className="shrink-0">
           <DialogClose render={<Button variant="outline">Cancel</Button>} />
           <Button type="submit" form="new-project-form">
             Save changes
