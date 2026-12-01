@@ -7,7 +7,7 @@ on:
       - "apps/web/**"
       - "package.json"
       - "bun.lock"
-      - ".github/workflows/web-deploy.yml"
+      - ".github/workflows/web.yml"
   workflow_dispatch:
 
 permissions:
