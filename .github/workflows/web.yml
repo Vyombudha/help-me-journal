@@ -2,7 +2,7 @@ name: Deploy web to Pages
 
 on:
   push:
-    branches: [main]
+    branches: [main] 
     paths:
       - "apps/web/**"
       - "package.json"

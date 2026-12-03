@@ -1,15 +1,8 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { db } from "../../db";
-import {
-  pages,
-  users,
-  WORKSPACE_STATUSES,
-  workspaces,
-  WorkspaceStatus,
-} from "../../db/schema";
+import { pages, users, workspaces } from "../../db/schema";
 import { eq } from "drizzle-orm";
 import { USER_1, USER_2, makeApp, json } from "./test.setup";
-import { UpdateWorkspaceSchema } from "@help-me-journal/shared/schema";
 
 beforeEach(async () => {
   await db.delete(users);
