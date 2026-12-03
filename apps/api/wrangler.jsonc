@@ -11,6 +11,21 @@
       "migrations_dir": "./db/migrations",
     },
   ],
+  "ratelimits": [
+    {
+      "name": "MY_RATE_LIMITER",
+      // An identifier you define, that is unique to your Cloudflare account.
+      // Must be an integer.
+      "namespace_id": "1001",
+      // Limit: the request threshold within a given period in a single
+      // Cloudflare location. Requests can exceed this threshold.
+      // Period: the duration of the period, in seconds. Must be either 10 or 60
+      "simple": {
+        "limit": 120,
+        "period": 60,
+      },
+    },
+  ],
   "vars": {
     "FRONTEND_URL": "https://vyombudha.github.io",
   },
