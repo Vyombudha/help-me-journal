@@ -10,5 +10,5 @@ export const apiLimiter = createMiddleware<AppEnv>(async (c, next) => {
   if (!success) {
     return new Response("Rate limit exceeded", { status: 429 });
   }
-  next();
+  await next();
 });
