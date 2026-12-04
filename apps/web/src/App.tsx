@@ -3,7 +3,7 @@ import { useApiAuth } from "./lib/useApiAuth"
 import ProjectPage from "./pages/ProjectPage"
 import { Route, Routes } from "react-router-dom"
 import DefaultPageRedirect from "./components/DefaultPageRedirect"
-import RenderContainerData from "./components/RenderContainerData"
+import RenderPageData from "./components/RenderPageData"
 import { lazy } from "react"
 
 const LandingPage = lazy(() => import("./pages/LandingPage"))
@@ -23,7 +23,7 @@ export function App() {
             <Route path="/w/:workspaceId" element={<DefaultPageRedirect />} />
             <Route
               path="/w/:workspaceId/p/:pageId"
-              element={<RenderContainerData />}
+              element={<RenderPageData />}
             />
           </Route>
         </Routes>

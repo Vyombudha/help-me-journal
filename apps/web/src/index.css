@@ -235,9 +235,9 @@ html .bn-container .bn-editor input[type="checkbox"] {
   accent-color: var(--primary);
 }
 html .bn-container[data-color-scheme="dark"] {
-  --bn-colors-editor-text: oklch(0.8 0.01 286);
+  --bn-colors-editor-text: oklch(91.815% 0.01088 286.049);
 }
 
 html .bn-container[data-color-scheme="dark"] {
-  --bn-colors-highlights-gray-text: oklch(0.72 0.01 286);
+  --bn-colors-highlights-gray-text: oklch(88.253% 0.00145 285.339);
 }
