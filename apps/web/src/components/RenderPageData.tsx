@@ -5,9 +5,10 @@ import PageTitle from "./PageTitle"
 import { Skeleton } from "./ui/skeleton"
 import { EmptyData } from "./EmptyData"
 import { lazy, Suspense } from "react"
+import { Separator } from "./ui/separator"
 const Editor = lazy(() => import("./Editor"))
 
-const RenderContainerData = () => {
+const RenderPageData = () => {
   const { pageId } = useParams<{ pageId: string }>()
   const { workspaceId } = useParams<{ workspaceId: string }>()
   const { data: pages, isLoading } = usePages(workspaceId!)
@@ -32,6 +33,7 @@ const RenderContainerData = () => {
       className="mx-auto flex h-full w-full flex-col gap-4 sm:px-12 lg:max-w-7/10 [&_.bn-editor]:px-0!"
     >
       <PageTitle pageId={pageId!} title={page.title} />
+      <Separator />
       <Suspense
         fallback={
           <>
@@ -49,4 +51,4 @@ const RenderContainerData = () => {
   )
 }
 
-export default RenderContainerData
+export default RenderPageData
