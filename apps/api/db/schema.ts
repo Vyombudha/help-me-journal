@@ -88,9 +88,6 @@ export const pages = sqliteTable("pages", {
   workspaceId: text("workspace_id")
     .notNull()
     .references(() => workspaces.id, { onDelete: "cascade" }),
-  templateConfig: text("template_config", { mode: "json" }).$type<
-    Record<string, unknown>
-  >(),
   moods: text("moods", { mode: "json" })
     .$type<Mood[]>()
     .notNull()
