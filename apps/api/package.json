@@ -11,10 +11,10 @@
     "cf-typegen": "wrangler types --env-interface CloudflareBindings"
   },
   "dependencies": {
-    "@help-me-journal/shared": "workspace:*",
     "@clerk/hono": "^0.1.107",
+    "@help-me-journal/shared": "workspace:*",
     "@hono/standard-validator": "^0.4.1",
-    "drizzle-orm": "^0.44.7",
+    "drizzle-orm": "^0.45.4",
     "hono": "^4.13.21",
     "hono-rate-limiter": "^0.5.4",
     "zod": "^4.6.7"
