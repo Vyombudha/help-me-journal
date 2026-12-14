@@ -7,7 +7,7 @@ import {
   uniqueIndex,
 } from "drizzle-orm/sqlite-core";
 import { sql } from "drizzle-orm";
-// SQLite has no enums, so we keep the values in arrays and use them as text constraints
+
 export const WORKSPACE_STATUSES = [
   "IN_PROGRESS",
   "COMPLETED",
@@ -202,3 +202,4 @@ export type Message = typeof messages.$inferSelect;
 export type Workspace = typeof workspaces.$inferSelect;
 export type User = typeof users.$inferSelect;
 export type Page = typeof pages.$inferSelect;
+export type Chunk = typeof chunks.$inferSelect;
