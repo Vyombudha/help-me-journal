@@ -31,8 +31,6 @@ export class RAGWorkflow extends WorkflowEntrypoint<AppEnv, Params> {
 
     if (!doc) return;
 
-    console.log(doc.text);
-
     // 2. OLD CHUNK IDs
 
     const oldIds = await step.do("get old Ids", async () =>
@@ -85,5 +83,16 @@ export class RAGWorkflow extends WorkflowEntrypoint<AppEnv, Params> {
     await step.do("save hash", () =>
       PagesService.updateHash(userId, pageId, doc.hash),
     );
+
+    // 7. DELETE OLD CHUNKS AND VECTORS
+    await step.do("cleanup old chunks", async () => {
+      if (oldIds.length === 0) return;
+
+      // Remove old vectors from Vectorize
+      await env.VECTORIZE.deleteByIds(oldIds);
+
+      // Remove old chunk records from the database
+      await ChunksService.deleteAll(userId, pageId, oldIds);
+    });
   }
 }
