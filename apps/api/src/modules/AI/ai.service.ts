@@ -44,7 +44,18 @@ const generate = async (messages: ChatMessage[]): Promise<string> => {
   return answer;
 };
 
+const search = async (vector: number[], userId: string, pageId?: string) => {
+  const { matches } = await env.VECTORIZE.query(vector, {
+    topK: 5,
+    namespace: userId,
+    ...(pageId && { filter: { pageId } }),
+  });
+
+  return matches;
+};
+
 export const AIService = {
   embed,
   generate,
+  search,
 };

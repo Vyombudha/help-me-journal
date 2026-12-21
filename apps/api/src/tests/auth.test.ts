@@ -19,12 +19,12 @@ describe("Auth + User Provisioning", () => {
       emailAddress: "no email",
       firstName: "no name",
     };
-    const res = await makeApp(noUser).request("/api/v1/workspaces");
+    const res = await makeApp(noUser).request("/api/v2/workspaces");
     expect(res.status).toBe(401);
   });
 
   it("creates a user, default workspaces and welcome page on first requests", async () => {
-    const res = await makeApp().request("/api/v1/workspaces");
+    const res = await makeApp().request("/api/v2/workspaces");
     expect(res.status).toBe(200);
 
     const [user] = await db.select().from(users).where(eq(users.id, USER_1.id));
@@ -47,8 +47,8 @@ describe("Auth + User Provisioning", () => {
 
   it("does not provision twice on later requests", async () => {
     const app = makeApp();
-    await app.request("/api/v1/workspaces");
-    await app.request("/api/v1/workspaces");
+    await app.request("/api/v2/workspaces");
+    await app.request("/api/v2/workspaces");
 
     const ws = await db
       .select()

@@ -16,6 +16,8 @@ PagesRouter.patch("/:pageId/icon", ...PagesController.updateIcon);
 
 PagesRouter.delete("/:pageId", ...PagesController.delete);
 
+PagesRouter.post("/:pageId/index", ...PagesController.index);
+
 // Mounted at /workspace/:workspaceId/Pages
 WorkspacePagesRouter.get("/", ...PagesController.getAll);
 WorkspacePagesRouter.post("/", ...PagesController.new);

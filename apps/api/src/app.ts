@@ -13,11 +13,12 @@ import {
   WorkspacePagesRouter,
 } from "./modules/Pages/pages.route.js";
 import { env } from "cloudflare:workers";
+import { ChatsRouter } from "./modules/Chats/chats.route.js";
 
 const FRONTEND_URL = env.FRONTEND_URL;
 export const createHonoServer = (
   clerkAuth: MiddlewareHandler<AppEnv> = clerkMiddleware(),
-  requireAuthentication: MiddlewareHandler<AppEnv> = requireAuth,   
+  requireAuthentication: MiddlewareHandler<AppEnv> = requireAuth,
 ) => {
   const app = new Hono<AppEnv>();
 
@@ -36,9 +37,10 @@ export const createHonoServer = (
   // fix; the user can now be properly rate limited by their ID
   app.use(apiLimiter);
 
-  app.route("/api/v1/workspaces", WorkspacesRouter);
-  app.route("/api/v1/workspaces/:workspaceId/pages", WorkspacePagesRouter);
-  app.route("/api/v1/pages", PagesRouter);
+  app.route("/api/v2/workspaces", WorkspacesRouter);
+  app.route("/api/v2/workspaces/:workspaceId/pages", WorkspacePagesRouter);
+  app.route("/api/v2/pages", PagesRouter);
+  app.route("/api/v2/chats", ChatsRouter);
   app.onError(errorHandler);
   app.notFound((c) =>
     c.json(

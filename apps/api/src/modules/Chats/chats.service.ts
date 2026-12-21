@@ -2,7 +2,6 @@ import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { db } from "../../../db/index.js";
 import { chats, messages, type CHAT_ROLE } from "../../../db/schema.js";
 import { AppError, NotFoundError } from "../../shared/errors/AppError.js";
-import { env } from "cloudflare:workers";
 import { ChunksService } from "../Chunks/index.js";
 import { AIService } from "../AI/index.js";
 
@@ -98,20 +97,15 @@ export const ask = async ({ userId, chatId, query, pageId }: AskInput) => {
   // 1. ownership check + history
   const chat = await ChatsService.get(userId, chatId);
 
-  // 2. embed the question
+  // 2. Embed question
   const vector = await AIService.embed(query);
 
-  // 3. search this user's vectors
-  const { matches } = await env.VECTORIZE.query(vector, {
-    topK: 5,
-    namespace: userId,
-    ...(pageId && { filter: { pageId } }),
-  });
+  // 3. Search user's vectors
+  const matches = await AIService.search(vector, userId, pageId);
 
-  // 4. get the text, skipping stale chunks
+  // 4. Fetch current chunks
   const ids = matches.map((m) => m.id);
   const rows = await ChunksService.getCurrentByIds(userId, ids);
-
   const context = rows.map((r) => r.text).join("\n\n---\n\n");
 
   // 5. ask the model

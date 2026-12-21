@@ -8,11 +8,11 @@ beforeEach(async () => {
   await db.delete(users);
 });
 
-describe("POST /api/v1/workspaces/:workspaceId/pages", () => {
+describe("POST /api/v2/workspaces/:workspaceId/pages", () => {
   let pageId: string;
   let workspaceId: string;
   beforeEach(async () => {
-    await makeApp().request("/api/v1/workspaces"); // provisions user 1
+    await makeApp().request("/api/v2/workspaces"); // provisions user 1
     const [ws] = await db
       .select()
       .from(workspaces)
@@ -33,7 +33,7 @@ describe("POST /api/v1/workspaces/:workspaceId/pages", () => {
   it("creates a new page for user in given workspace", async () => {
     const app = makeApp();
     const res = await app.request(
-      `/api/v1/workspaces/${workspaceId}/pages`,
+      `/api/v2/workspaces/${workspaceId}/pages`,
       json("POST", { title: "page for user1", moods: [] }),
     );
     expect(res.status).toBe(200);
@@ -49,18 +49,18 @@ describe("POST /api/v1/workspaces/:workspaceId/pages", () => {
 
   it("rejects an invalid body", async () => {
     const res = await makeApp().request(
-      `/api/v1/workspaces/${workspaceId}/pages`,
+      `/api/v2/workspaces/${workspaceId}/pages`,
       json("POST", { title: "" }),
     );
     expect(res.status).toBe(400);
   });
 });
 
-describe("PATCH /api/v1/pages/:pageId", () => {
+describe("PATCH /api/v2/pages/:pageId", () => {
   let pageId: string;
   let workspaceId: string;
   beforeEach(async () => {
-    await makeApp().request("/api/v1/workspaces"); // provisions user 1
+    await makeApp().request("/api/v2/workspaces"); // provisions user 1
     const [ws] = await db
       .select()
       .from(workspaces)
@@ -82,7 +82,7 @@ describe("PATCH /api/v1/pages/:pageId", () => {
     const app = makeApp();
 
     const res = await app.request(
-      `/api/v1/pages/${pageId}/title`,
+      `/api/v2/pages/${pageId}/title`,
       json("PATCH", { newTitle: "Renamed" }),
     );
     expect(res.status).toBe(200);
@@ -99,7 +99,7 @@ describe("PATCH /api/v1/pages/:pageId", () => {
     const app = makeApp();
 
     const res = await app.request(
-      `/api/v1/pages/${pageId}/content`,
+      `/api/v2/pages/${pageId}/content`,
       json("PATCH", { newContent: "[Renamed]" }),
     );
     expect(res.status).toBe(200);
@@ -116,7 +116,7 @@ describe("PATCH /api/v1/pages/:pageId", () => {
     const app = makeApp();
 
     const res = await app.request(
-      `/api/v1/pages/${pageId}/icon`,
+      `/api/v2/pages/${pageId}/icon`,
       json("PATCH", { newIcon: "books" }),
     );
     expect(res.status).toBe(200);
@@ -130,11 +130,11 @@ describe("PATCH /api/v1/pages/:pageId", () => {
   });
 });
 
-describe("DELETE /api/v1/pages/:pageId", () => {
+describe("DELETE /api/v2/pages/:pageId", () => {
   let pageId: string;
   let workspaceId: string;
   beforeEach(async () => {
-    await makeApp().request("/api/v1/workspaces"); // provisions user 1
+    await makeApp().request("/api/v2/workspaces"); // provisions user 1
     const [ws] = await db
       .select()
       .from(workspaces)
@@ -153,7 +153,7 @@ describe("DELETE /api/v1/pages/:pageId", () => {
   });
 
   it("owner can delete it (control)", async () => {
-    const res = await makeApp(USER_1).request(`/api/v1/pages/${pageId}`, {
+    const res = await makeApp(USER_1).request(`/api/v2/pages/${pageId}`, {
       method: "DELETE",
     });
     expect(res.status).toBe(200);
@@ -166,8 +166,8 @@ describe("IDOR: user 2 cannot touch user 1's pages", () => {
   let pageId: string;
 
   beforeEach(async () => {
-    await makeApp(USER_1).request("/api/v1/workspaces"); // provisions user 1
-    await makeApp(USER_2).request("/api/v1/workspaces"); // provisions user 2
+    await makeApp(USER_1).request("/api/v2/workspaces"); // provisions user 1
+    await makeApp(USER_2).request("/api/v2/workspaces"); // provisions user 2
 
     const [ws] = await db
       .select()
@@ -186,17 +186,17 @@ describe("IDOR: user 2 cannot touch user 1's pages", () => {
   });
 
   it("owner can read it (control)", async () => {
-    const res = await makeApp(USER_1).request(`/api/v1/pages/${pageId}`);
+    const res = await makeApp(USER_1).request(`/api/v2/pages/${pageId}`);
     expect(res.status).toBe(200);
   });
 
   it("cannot read it", async () => {
-    const res = await makeApp(USER_2).request(`/api/v1/pages/${pageId}`);
+    const res = await makeApp(USER_2).request(`/api/v2/pages/${pageId}`);
     expect(res.status).toBe(404);
   });
 
   it("cannot delete it", async () => {
-    const res = await makeApp(USER_2).request(`/api/v1/pages/${pageId}`, {
+    const res = await makeApp(USER_2).request(`/api/v2/pages/${pageId}`, {
       method: "DELETE",
     });
     expect(res.status).toBe(404);
@@ -207,7 +207,7 @@ describe("IDOR: user 2 cannot touch user 1's pages", () => {
 
   it("cannot update page title", async () => {
     const res = await makeApp(USER_2).request(
-      `/api/v1/pages/${pageId}/title`,
+      `/api/v2/pages/${pageId}/title`,
       json("PATCH", { newTitle: "hacked page title" }),
     );
     expect(res.status).toBe(404);
@@ -218,7 +218,7 @@ describe("IDOR: user 2 cannot touch user 1's pages", () => {
 
   it("cannot update page content", async () => {
     const res = await makeApp(USER_2).request(
-      `/api/v1/pages/${pageId}/content`,
+      `/api/v2/pages/${pageId}/content`,
       json("PATCH", { newContent: "[hacked page content]" }),
     );
     expect(res.status).toBe(404);

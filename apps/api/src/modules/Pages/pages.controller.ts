@@ -141,13 +141,6 @@ const updatePageContent = factory.createHandlers(
       body.newContent,
     );
 
-    await c.env.RAG_WORKFLOW.create({
-      params: {
-        userId,
-        pageId,
-      },
-    });
-
     return c.json(
       {
         success: true,
@@ -176,6 +169,29 @@ const deletePage = factory.createHandlers(
   },
 );
 
+const indexPage = factory.createHandlers(
+  sValidator("param", PageIdParamSchema),
+  async (c) => {
+    const userId = c.get("userId");
+    const { pageId } = c.req.valid("param");
+
+    // Verify ownership before triggering
+    await PagesService.get(userId, pageId);
+
+    const instance = await c.env.RAG_WORKFLOW.create({
+      params: { userId, pageId },
+    });
+
+    return c.json(
+      {
+        success: true,
+        data: { workflowId: instance.id },
+      },
+      202,
+    );
+  },
+);
+
 export const PagesController = {
   new: newPage,
   get: getPage,
@@ -184,4 +200,5 @@ export const PagesController = {
   updateIcon: updatePageIcon,
   updateContent: updatePageContent,
   delete: deletePage,
+  index: indexPage,
 };

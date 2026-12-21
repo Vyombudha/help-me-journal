@@ -8,11 +8,11 @@ beforeEach(async () => {
   await db.delete(users);
 });
 
-describe("POST /api/v1/workspaces", () => {
+describe("POST /api/v2/workspaces", () => {
   it("creates a new workspace for user", async () => {
     const app = makeApp();
     const res = await app.request(
-      "/api/v1/workspaces",
+      "/api/v2/workspaces",
       json("POST", {
         name: "WORKSPACE FOR USER 1",
         description: "IT IS THE WORKSPACE FOR TEST STUFF",
@@ -30,17 +30,17 @@ describe("POST /api/v1/workspaces", () => {
 
   it("rejects an invalid body", async () => {
     const res = await makeApp().request(
-      "/api/v1/workspaces",
+      "/api/  /workspaces",
       json("POST", { name: "" }),
     );
     expect(res.status).toBe(400);
   });
 });
 
-describe("PUT /api/v1/workspaces/:workspaceId", () => {
+describe("PUT /api/v2/workspaces/:workspaceId", () => {
   it("replaces the given fields", async () => {
     const app = makeApp();
-    await app.request("/api/v1/workspaces");
+    await app.request("/api/v2/workspaces");
 
     const [ws] = await db
       .select()
@@ -48,7 +48,7 @@ describe("PUT /api/v1/workspaces/:workspaceId", () => {
       .where(eq(workspaces.ownerId, USER_1.id));
 
     const res = await app.request(
-      `/api/v1/workspaces/${ws!.id}`,
+      `/api/v2/workspaces/${ws!.id}`,
       json("PUT", {
         newName: "Renamed",
         newDescription: ws!.description + "replaced",
@@ -68,7 +68,7 @@ describe("PUT /api/v1/workspaces/:workspaceId", () => {
 
   it("rejects invalidated body as a whole", async () => {
     const app = makeApp();
-    await app.request("/api/v1/workspaces");
+    await app.request("/api/v2/workspaces");
 
     const [ws] = await db
       .select()
@@ -76,7 +76,7 @@ describe("PUT /api/v1/workspaces/:workspaceId", () => {
       .where(eq(workspaces.ownerId, USER_1.id));
 
     const res = await app.request(
-      `/api/v1/workspaces/${ws!.id}`,
+      `/api/v2/workspaces/${ws!.id}`,
       json("PUT", {
         newName: "", //  this is unvalid
         newDescription: "this is completely valid updated description body", // valid
@@ -94,10 +94,10 @@ describe("PUT /api/v1/workspaces/:workspaceId", () => {
   });
 });
 
-describe("PUT /api/v1/workspaces/:workspaceId/set-default", () => {
+describe("PUT /api/v2/workspaces/:workspaceId/set-default", () => {
   it("sets given workspace as new default", async () => {
     const app = makeApp();
-    await app.request("/api/v1/workspaces");
+    await app.request("/api/v2/workspaces");
     const [oldDefaultWs] = await db
       .select()
       .from(workspaces)
@@ -115,7 +115,7 @@ describe("PUT /api/v1/workspaces/:workspaceId/set-default", () => {
 
     expect(newWs.isDefault).toBe(false);
     const res = await app.request(
-      `/api/v1/workspaces/${newWs!.id}/set-default`,
+      `/api/v2/workspaces/${newWs!.id}/set-default`,
       json("PUT"),
     );
     expect(res.status).toBe(200);
@@ -129,13 +129,13 @@ describe("PUT /api/v1/workspaces/:workspaceId/set-default", () => {
   });
 });
 
-describe("DELETE /api/v1/workspaces/:workspaceId", () => {
+describe("DELETE /api/v2/workspaces/:workspaceId", () => {
   it("removes the workspace and its pages", async () => {
     const app = makeApp();
 
     // 1. create a workspace through the API
     const createRes = await app.request(
-      "/api/v1/workspaces",
+      "/api/v2/workspaces",
       json("POST", {
         name: "my workspace",
         description: "This workspace exists",
@@ -147,7 +147,7 @@ describe("DELETE /api/v1/workspaces/:workspaceId", () => {
     const created = (await createRes.json()) as any;
     const id: string = created.data.id;
 
-    const res = await makeApp().request(`/api/v1/workspaces/${id}`, {
+    const res = await makeApp().request(`/api/v2/workspaces/${id}`, {
       method: "DELETE",
     });
     expect(res.status).toBe(200);
@@ -166,7 +166,7 @@ describe("IDOR: user 2 cannot touch user 1's workspace", () => {
   beforeEach(async () => {
     // user 1 creates a workspace
     const res = await makeApp(USER_1).request(
-      "/api/v1/workspaces",
+      "/api/v2/workspaces",
       json("POST", {
         name: "private",
         description: "user 1 only",
@@ -175,27 +175,27 @@ describe("IDOR: user 2 cannot touch user 1's workspace", () => {
     );
     const body = (await res.json()) as any;
     wsId = body.data.id;
-    await makeApp(USER_2).request("/api/v1/workspaces");
+    await makeApp(USER_2).request("/api/v2/workspaces");
   });
 
   it("cannot read it", async () => {
     const ownerRes = await makeApp(USER_1).request(
-      `/api/v1/workspaces/${wsId}`,
+      `/api/v2/workspaces/${wsId}`,
     );
     expect(ownerRes.status).toBe(200);
 
-    const res = await makeApp(USER_2).request(`/api/v1/workspaces/${wsId}`);
+    const res = await makeApp(USER_2).request(`/api/v2/workspaces/${wsId}`);
     expect(res.status).toBe(404);
   });
 
   it("cannot rename it", async () => {
     const ownerRes = await makeApp(USER_1).request(
-      `/api/v1/workspaces/${wsId}`,
+      `/api/v2/workspaces/${wsId}`,
     );
     expect(ownerRes.status).toBe(200);
 
     const res = await makeApp(USER_2).request(
-      `/api/v1/workspaces/${wsId}`,
+      `/api/v2/workspaces/${wsId}`,
       json("PUT", {
         newName: "hacked",
         newDescription: "hacked workspace",
@@ -215,11 +215,11 @@ describe("IDOR: user 2 cannot touch user 1's workspace", () => {
 
   it("cannot delete it", async () => {
     const ownerRes = await makeApp(USER_1).request(
-      `/api/v1/workspaces/${wsId}`,
+      `/api/v2/workspaces/${wsId}`,
     );
     expect(ownerRes.status).toBe(200);
 
-    const res = await makeApp(USER_2).request(`/api/v1/workspaces/${wsId}`, {
+    const res = await makeApp(USER_2).request(`/api/v2/workspaces/${wsId}`, {
       method: "DELETE",
     });
     expect(res.status).toBe(404);
@@ -232,17 +232,17 @@ describe("IDOR: user 2 cannot touch user 1's workspace", () => {
   });
   it("cannot list or create pages in it", async () => {
     const ownerRes = await makeApp(USER_1).request(
-      `/api/v1/workspaces/${wsId}`,
+      `/api/v2/workspaces/${wsId}`,
     );
     expect(ownerRes.status).toBe(200);
 
     const list = await makeApp(USER_2).request(
-      `/api/v1/workspaces/${wsId}/pages`,
+      `/api/v2/workspaces/${wsId}/pages`,
     );
     expect(list.status).toBe(404);
 
     const create = await makeApp(USER_2).request(
-      `/api/v1/workspaces/${wsId}/pages`,
+      `/api/v2/workspaces/${wsId}/pages`,
       json("POST", { title: "injected", moods: [] }),
     );
     expect(create.status).toBe(404);
