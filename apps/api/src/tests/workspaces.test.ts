@@ -30,7 +30,7 @@ describe("POST /api/v2/workspaces", () => {
 
   it("rejects an invalid body", async () => {
     const res = await makeApp().request(
-      "/api/  /workspaces",
+      "/api/v2/workspaces",
       json("POST", { name: "" }),
     );
     expect(res.status).toBe(400);

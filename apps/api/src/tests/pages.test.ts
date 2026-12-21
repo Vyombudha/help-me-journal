@@ -125,7 +125,7 @@ describe("PATCH /api/v2/pages/:pageId", () => {
       .select()
       .from(pages)
       .where(and(eq(pages.id, pageId), eq(pages.workspaceId, workspaceId)));
-    expect(after?.title).toBe("secret");// untouched
+    expect(after?.title).toBe("secret"); // untouched
     expect(after?.icon).toBe("books");
   });
 });
