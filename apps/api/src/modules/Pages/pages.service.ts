@@ -2,6 +2,8 @@ import { and, asc, eq, inArray } from "drizzle-orm";
 import { db } from "../../../db/index.js";
 import { pages, workspaces, type Mood, type Page } from "../../../db/schema.js";
 import { NotFoundError } from "../../shared/errors/AppError.js";
+import { env } from "cloudflare:workers";
+import { ChunksService } from "../Chunks/index.js";
 
 // "page belongs to a workspace owned by this user"
 const ownedBy = (ownerId: string) =>
@@ -97,12 +99,34 @@ const updatePageContent = async (
   return page;
 };
 
+
+
 const deletePage = async (ownerId: string, pageId: string): Promise<void> => {
+  const ids = (await ChunksService.getAll(ownerId, pageId)).map((c) => c.id);
+
   const deleted = await db
     .delete(pages)
     .where(and(eq(pages.id, pageId), ownedBy(ownerId)))
     .returning({ id: pages.id });
   if (deleted.length === 0) throw new NotFoundError("Page not found");
+
+  for (let i = 0; i < ids.length; i += 50) {
+    await env.VECTORIZE.deleteByIds(ids.slice(i, i + 50));
+  }
+};
+
+
+const updateHash = async (
+  ownerId: string,
+  pageId: string,
+  updateHashContent: string,
+) => {
+  await db
+    .update(pages)
+    .set({
+      lastIndexedHash: updateHashContent,
+    })
+    .where(and(eq(pages.id, pageId), ownedBy(ownerId)));
 };
 
 export const PagesService = {
@@ -113,4 +137,5 @@ export const PagesService = {
   updateContent: updatePageContent,
   updateIcon: updatePageIcon,
   delete: deletePage,
+  updateHash,
 };

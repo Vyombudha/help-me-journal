@@ -1,16 +1,18 @@
 import { Hono } from "hono";
 import type { AppEnv } from "../../shared/types/hono.js";
-import { WorkspacesController } from "./chats.controller.js";
+import { ChatsController } from "./chats.controller.js";
 const ChatsRouter = new Hono<AppEnv>();
 
-ChatsRouter.get("/", ...WorkspacesController.getAll);
+ChatsRouter.get("/", ...ChatsController.getAll);
 
-ChatsRouter.post("/", ...WorkspacesController.new);
+ChatsRouter.post("/", ...ChatsController.new);
 
-ChatsRouter.get("/:chatId", ...WorkspacesController.get);
+ChatsRouter.get("/:chatId", ...ChatsController.get);
 
-ChatsRouter.put("/:chatId", ...WorkspacesController.put);
+ChatsRouter.put("/:chatId/query", ...ChatsController.addMessage);
 
-ChatsRouter.delete("/:chatId", ...WorkspacesController.delete);
+ChatsRouter.put("/:chatId/title", ...ChatsController.updateTitle);
 
-export { ChatsRouter as WorkspacesRouter };
+ChatsRouter.delete("/:chatId", ...ChatsController.delete);
+
+export { ChatsRouter };

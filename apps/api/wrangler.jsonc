@@ -30,8 +30,9 @@
   },
   "vectorize": [
     {
-      "binding": "VECTOR_INDEX",
+      "binding": "VECTORIZE",
       "index_name": "vector-index",
+      "remote": true,
     },
   ],
   "workflows": [

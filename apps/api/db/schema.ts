@@ -1,4 +1,3 @@
-// src/db/schema.ts
 import {
   sqliteTable,
   text,
@@ -84,6 +83,7 @@ export const pages = sqliteTable("pages", {
     .$defaultFn(() => crypto.randomUUID()),
   title: text("title").notNull(),
   content: text("content").default(""),
+  lastIndexedHash: text("last_indexed_hash").notNull().default(""),
   icon: text("icon"),
   workspaceId: text("workspace_id")
     .notNull()
@@ -111,6 +111,7 @@ export const chunks = sqliteTable("chunks", {
     .references(() => pages.id, {
       onDelete: "cascade",
     }),
+  contentHash: text("content_hash").notNull(),
   ownerId: text("user_id")
     .notNull()
     .references(() => users.id),
@@ -197,6 +198,7 @@ export const messagesRelations = relations(messages, ({ one }) => ({
   }),
 }));
 
+export type ChunkInsert = typeof chunks.$inferInsert;
 export type Chat = typeof chats.$inferSelect;
 export type Message = typeof messages.$inferSelect;
 export type Workspace = typeof workspaces.$inferSelect;

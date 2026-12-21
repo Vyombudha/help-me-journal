@@ -1,163 +1,122 @@
-import { PagesService } from "./pages.service.js";
-import {
-  PageIdParamSchema,
-  NewPageSchema,
-  UpdatePageContentSchema,
-  UpdatePageNameSchema,
-  type NewPageInput,
-  type UpdatePageContentInput,
-  type UpdatePageNameInput,
-  UpdatePageIconSchema,
-  UpdatePageIconInput,
-} from "@help-me-journal/shared/schema";
+import { ChatsService } from "./chats.service.js";
 import { createFactory } from "hono/factory";
 import type { AppEnv } from "../../shared/types/hono.js";
 import { sValidator } from "@hono/standard-validator";
-import { WorkspaceIdParamSchema } from "@help-me-journal/shared/schema";
-import { Page } from "../../../db/schema.js";
+import {
+  ChatIdParamSchema,
+  NewMessageInput,
+  NewMessageSchema,
+  UpdateChatTitleInput,
+  UpdateChatTitleSchema,
+} from "@help-me-journal/shared/schema/chat.schema";
 
 const factory = createFactory<AppEnv>();
 
-const newPage = factory.createHandlers(
-  sValidator("param", WorkspaceIdParamSchema),
-  sValidator("json", NewPageSchema),
+const newChat = factory.createHandlers(
+  sValidator("json", NewMessageSchema),
   async (c) => {
     const userId = c.get("userId");
-    const { workspaceId } = c.req.valid("param");
-    const body: NewPageInput = c.req.valid("json");
+    const { query, pageId } = c.req.valid("json");
+    const chat = await ChatsService.new(userId, query, pageId);
 
-    const newPage: Page = await PagesService.new(
+    return c.json(
+      {
+        success: true,
+        data: chat,
+      },
+      200,
+    );
+  },
+);
+
+const getAllChats = factory.createHandlers(async (c) => {
+  const userId = c.get("userId");
+
+  const chats = await ChatsService.getAll(userId);
+
+  return c.json(
+    {
+      success: true,
+      data: chats,
+    },
+    200,
+  );
+});
+
+const getChat = factory.createHandlers(
+  sValidator("param", ChatIdParamSchema),
+  async (c) => {
+    const userId = c.get("userId");
+    const { chatId } = c.req.valid("param");
+
+    const chat = await ChatsService.get(userId, chatId);
+
+    return c.json(
+      {
+        success: true,
+        data: chat,
+      },
+      200,
+    );
+  },
+);
+
+const updateChatTitle = factory.createHandlers(
+  sValidator("param", ChatIdParamSchema),
+  sValidator("json", UpdateChatTitleSchema),
+  async (c) => {
+    const userId = c.get("userId");
+    const { chatId } = c.req.valid("param");
+    const body: UpdateChatTitleInput = c.req.valid("json");
+
+    const updatedChat = await ChatsService.updateTitle(
       userId,
-      workspaceId,
-      body.title,
-      body.moods,
-    );
-
-    return c.json(
-      {
-        success: true,
-        data: newPage,
-      },
-      200,
-    );
-  },
-);
-
-const getAllPages = factory.createHandlers(
-  sValidator("param", WorkspaceIdParamSchema),
-  async (c) => {
-    const userId = c.get("userId");
-    const { workspaceId } = c.req.valid("param");
-
-    const pages = await PagesService.getAll(userId, workspaceId);
-
-    return c.json(
-      {
-        success: true,
-        data: pages,
-      },
-      200,
-    );
-  },
-);
-
-const getPage = factory.createHandlers(
-  sValidator("param", PageIdParamSchema),
-  async (c) => {
-    const userId = c.get("userId");
-    const { pageId } = c.req.valid("param");
-
-    const page: Page = await PagesService.get(userId, pageId);
-
-    return c.json(
-      {
-        success: true,
-        data: page,
-      },
-      200,
-    );
-  },
-);
-
-const updatePageTitle = factory.createHandlers(
-  sValidator("param", PageIdParamSchema),
-  sValidator("json", UpdatePageNameSchema),
-  async (c) => {
-    const userId = c.get("userId");
-    const { pageId } = c.req.valid("param");
-    const body: UpdatePageNameInput = c.req.valid("json");
-
-    const updatedPage: Page = await PagesService.updateTitle(
-      userId,
-      pageId,
+      chatId,
       body.newTitle,
     );
 
     return c.json(
       {
         success: true,
-        data: updatedPage,
+        data: updatedChat,
       },
       200,
     );
   },
 );
 
-const updatePageIcon = factory.createHandlers(
-  sValidator("param", PageIdParamSchema),
-  sValidator("json", UpdatePageIconSchema),
+const addChatMessage = factory.createHandlers(
+  sValidator("param", ChatIdParamSchema),
+  sValidator("json", NewMessageSchema),
   async (c) => {
     const userId = c.get("userId");
-    const { pageId } = c.req.valid("param");
-    const body: UpdatePageIconInput = c.req.valid("json");
+    const { chatId } = c.req.valid("param");
+    const body: NewMessageInput = c.req.valid("json");
 
-    const updatedPage: Page = await PagesService.updateIcon(
+    const updatedChat = await ChatsService.ask({
       userId,
-      pageId,
-      body.newIcon,
-    );
+      chatId,
+      query: body.query,
+      pageId: body.pageId,
+    });
 
     return c.json(
       {
         success: true,
-        data: updatedPage,
+        data: updatedChat,
       },
       200,
     );
   },
 );
 
-const updatePageContent = factory.createHandlers(
-  sValidator("param", PageIdParamSchema),
-  sValidator("json", UpdatePageContentSchema),
+const deleteChat = factory.createHandlers(
+  sValidator("param", ChatIdParamSchema),
   async (c) => {
     const userId = c.get("userId");
-    const { pageId } = c.req.valid("param");
-    const body: UpdatePageContentInput = c.req.valid("json");
+    const { chatId } = c.req.valid("param");
 
-    const updatedPage: Page = await PagesService.updateContent(
-      userId,
-      pageId,
-      body.newContent,
-    );
-
-    return c.json(
-      {
-        success: true,
-        data: updatedPage,
-      },
-      200,
-    );
-  },
-);
-
-const deletePage = factory.createHandlers(
-  sValidator("param", PageIdParamSchema),
-  async (c) => {
-    const userId = c.get("userId");
-    const { pageId } = c.req.valid("param");
-
-    await PagesService.delete(userId, pageId);
+    await ChatsService.delete(userId, chatId);
 
     return c.json(
       {
@@ -169,12 +128,11 @@ const deletePage = factory.createHandlers(
   },
 );
 
-export const PagesController = {
-  new: newPage,
-  get: getPage,
-  getAll: getAllPages,
-  updateTitle: updatePageTitle,
-  updateIcon: updatePageIcon,
-  updateContent: updatePageContent,
-  delete: deletePage,
+export const ChatsController = {
+  new: newChat,
+  get: getChat,
+  getAll: getAllChats,
+  updateTitle: updateChatTitle,
+  addMessage: addChatMessage,
+  delete: deleteChat,
 };

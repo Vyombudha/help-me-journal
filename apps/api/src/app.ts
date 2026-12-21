@@ -17,7 +17,7 @@ import { env } from "cloudflare:workers";
 const FRONTEND_URL = env.FRONTEND_URL;
 export const createHonoServer = (
   clerkAuth: MiddlewareHandler<AppEnv> = clerkMiddleware(),
-  requireAuthentication: MiddlewareHandler<AppEnv> = requireAuth,
+  requireAuthentication: MiddlewareHandler<AppEnv> = requireAuth,   
 ) => {
   const app = new Hono<AppEnv>();
 
