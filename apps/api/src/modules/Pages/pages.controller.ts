@@ -141,6 +141,13 @@ const updatePageContent = factory.createHandlers(
       body.newContent,
     );
 
+    await c.env.RAG_WORKFLOW.create({
+      params: {
+        userId,
+        pageId,
+      },
+    });
+
     return c.json(
       {
         success: true,
