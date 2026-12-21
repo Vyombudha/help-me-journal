@@ -105,7 +105,7 @@ export const chunks = sqliteTable("chunks", {
   id: text("id")
     .primaryKey()
     .$defaultFn(() => crypto.randomUUID()),
-  text: text("title").notNull().default(""),
+  text: text("text").notNull().default(""),
   pageId: text("page_id")
     .notNull()
     .references(() => pages.id, {
@@ -147,7 +147,7 @@ export const messages = sqliteTable("messages", {
   id: text("id")
     .primaryKey()
     .$defaultFn(() => crypto.randomUUID()),
-  text: text("title").notNull(),
+  text: text("text").notNull(),
   role: text("role", { enum: CHAT_ROLES }).notNull(),
   chatId: text("chat_id")
     .notNull()
