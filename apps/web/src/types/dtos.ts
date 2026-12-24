@@ -55,3 +55,40 @@ export interface ErrorResponse {
 }
 
 export type ApiResponse<T> = SuccessResponse<T> | ErrorResponse
+
+// ---- Chats ----
+export type ChatRole = "CLIENT" | "SYSTEM" | "ASSISTANT"
+
+export interface ChatDTO {
+  id: string // UUID
+  title: string
+  ownerId: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface MessageDTO {
+  id: string // UUID
+  text: string
+  role: ChatRole
+  chatId: string
+  createdAt: string
+  updatedAt: string
+}
+
+// Returned by create, get one, and ask
+export interface ChatWithMessagesDTO extends ChatDTO {
+  messages: MessageDTO[]
+}
+
+// ---- Request bodies ----
+// POST /chats and PUT /chats/:chatId/query
+export interface NewMessageDTO {
+  query: string // 1-1000 characters
+  pageId?: string // limit the search to one page
+}
+
+// PUT /chats/:chatId/title
+export interface UpdateChatTitleDTO {
+  newTitle: string // 1-20 characters
+}
