@@ -14,9 +14,12 @@ type Params = {
   userId: string;
 };
 
-export class RAGWorkflow extends WorkflowEntrypoint<AppEnv, Params> {
+export class RAGWorkflow extends WorkflowEntrypoint<
+  CloudflareBindings,
+  Params
+> {
   async run(event: WorkflowEvent<Params>, step: WorkflowStep) {
-    const env = this.env.Bindings;
+    const env = this.env;
     const { userId, pageId } = event.payload;
 
     // 1. HASH the content;
