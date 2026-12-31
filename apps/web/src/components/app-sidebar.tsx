@@ -29,7 +29,10 @@ import type { NewPageInput } from "@help-me-journal/shared/schema"
 import { toast } from "./ui/toast"
 import { NavUser } from "./nav-user"
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+export function AppSidebar({
+  onToggleChat,
+  ...props
+}: React.ComponentProps<typeof Sidebar> & { onToggleChat: () => void }) {
   const { workspaceId } = useParams<{ workspaceId: string }>()
   const { pageId } = useParams<{ pageId: string }>()
   const { data: workspaces } = useWorkspaces()
@@ -78,9 +81,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       {
         title: "Ask AI",
         icon: Sparkles,
-        onClick: () => {
-          comingSoon("Ask AI")
-        },
+        onClick: onToggleChat,
         toolText: "coming soon! ",
       },
       {
